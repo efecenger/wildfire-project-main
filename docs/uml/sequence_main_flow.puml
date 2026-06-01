@@ -1,0 +1,51 @@
+@startuml
+title Sequence Diagram – Main Flow
+
+actor User
+participant "main" as Main
+participant FileReader
+participant Grid
+participant FireSimulator
+participant Firefighter
+participant Frontend
+
+User -> Main : make run
+activate Main
+
+Main -> FileReader : readFile(data/input_sample.json)
+activate FileReader
+FileReader --> Main : JSON text
+deactivate FileReader
+
+Main -> Grid : construct terrain graph
+activate Grid
+Main -> Grid : set terrain + wind
+Main -> Grid : ignite fire origin
+deactivate Grid
+
+Main -> Firefighter : createFirebreak(Grid*)
+activate Firefighter
+deactivate Firefighter
+
+Main -> FireSimulator : spreadOneStep()
+activate FireSimulator
+FireSimulator -> Grid : get burning cells and neighbors
+activate Grid
+deactivate Grid
+FireSimulator -> Grid : ignite eligible neighbors
+activate Grid
+deactivate Grid
+deactivate FireSimulator
+
+Main -> Firefighter : suppress(Grid*)
+activate Firefighter
+deactivate Firefighter
+
+Main -> Grid : writeStateJson(frontend/state.json)
+activate Grid
+deactivate Grid
+
+Frontend -> Grid : load generated JSON state
+
+deactivate Main
+@enduml

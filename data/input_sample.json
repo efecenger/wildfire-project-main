@@ -1,0 +1,45 @@
+{
+  "terrain":{
+    "width": 8,
+    "height": 6,
+    "cells":[
+      { "x": 0, "y": 0, "fuel": "grassland" , "elevation": 100 },
+      { "x": 1, "y": 0, "fuel": "forest", "elevation": 120 },
+      { "x": 2, "y": 0, "fuel": "forest", "elevation": 130 },
+      { "x": 3, "y": 0, "fuel": "grassland", "elevation": 115 },
+      { "x": 4, "y": 0, "fuel": "grassland", "elevation": 110 },
+      { "x": 5, "y": 0, "fuel": "rock", "elevation": 160 },
+      { "x": 3, "y": 1, "fuel": "forest" , "elevation": 130 },
+      { "x": 4, "y": 1, "fuel": "forest", "elevation": 140 },
+      { "x": 5, "y": 1, "fuel": "forest", "elevation": 150 },
+      { "x": 2, "y": 2, "fuel": "grassland", "elevation": 110 },
+      { "x": 3, "y": 2, "fuel": "forest" , "elevation": 125 },
+      { "x": 4, "y": 2, "fuel": "forest", "elevation": 135 },
+      { "x": 5, "y": 2, "fuel": "grassland", "elevation": 145 },
+      { "x": 6, "y": 2, "fuel": "forest", "elevation": 160 },
+      { "x": 2, "y": 3, "fuel": "rock", "elevation": 150 },
+      { "x": 3, "y": 3, "fuel": "grassland", "elevation": 105 },
+      { "x": 4, "y": 3, "fuel": "forest" , "elevation": 128 },
+      { "x": 5, "y": 3, "fuel": "forest", "elevation": 142 },
+      { "x": 6, "y": 3, "fuel": "grassland", "elevation": 150 }
+    ]
+  },
+  "fire_origin": [
+    { "x": 3, "y": 2 }
+  ] ,
+  "wind":{
+    "direction": "E",
+    "speed": 15
+  },
+  "assets": [
+    { "type": "town", "location": [7, 4], "priority": "critical" },
+    { "type": "power_line", "location": [6, 1], "priority": "high" }
+  ] ,
+  "resources": [
+    { "id": "Team1", "location": [4, 2], "type": "ground_crew" },
+    { "id": "Team2", "location": [5, 2], "type": "firebreak_crew" }
+  
+  ]
+
+
+}

@@ -1,0 +1,31 @@
+<!DOCTYPE html>
+<html lang="en">
+<head>
+    <meta charset="UTF-8">
+    <title>Wildfire Simulation</title>
+    <link rel="stylesheet" href="style.css">
+</head>
+<body>
+    <h1>Wildfire Spread Simulation</h1>
+    <h2 id="stepCounter">Step: 0</h2>
+    <p id="statusText">Loading backend state...</p>
+
+    <div id="legend">
+        <span class="legendItem normalBox"></span> Grassland
+        <span class="legendItem forestBox"></span> Forest
+        <span class="legendItem rockBox"></span> Rock
+        <span class="legendItem burningBox"></span> Burning
+        <span class="legendItem burnedBox"></span> Burned out
+        <span class="legendItem firebreakBox"></span> Firebreak
+    </div>
+
+    <div id="grid"></div>
+
+    <button onclick="spreadFire()">Spread Fire</button>
+    <button onclick="suppressFire()">Suppress Fire</button>
+    <button onclick="startFire()">Start New Fire</button>
+    <button onclick="resetSimulation()">Reload Backend State</button>
+
+    <script src="script.js"></script>
+</body>
+</html>

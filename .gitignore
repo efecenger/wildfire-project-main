@@ -1,0 +1,12 @@
+wildfire_sim
+test_runner
+*.exe
+*.o
+*.log
+frontend/state.json
+build/
+bin/
+.vscode/
+.DS_Store
+Thumbs.db
+desktop.ini

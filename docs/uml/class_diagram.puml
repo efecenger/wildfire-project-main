@@ -1,0 +1,86 @@
+@startuml
+title Class Diagram – Wildfire Simulator
+
+class Grid {
+  - terrain : TerrainGraph
+  - windDirection : string
+  - windSpeed : int
+  + getCell(x:int, y:int) : Cell&
+  + setWind(direction:string, speed:int) : void
+  + writeStateJson(path:string) : void
+}
+
+class TerrainGraph {
+  - width : int
+  - height : int
+  - head : CellNode*
+  + initialize(width:int, height:int) : void
+  + getCell(x:int, y:int) : Cell&
+  + getNeighbors(x:int, y:int) : NeighborNode*
+}
+
+class CellNode {
+  + cell : Cell
+  + neighbors : NeighborNode*
+  + next : CellNode*
+}
+
+class NeighborNode {
+  + cell : CellNode*
+  + next : NeighborNode*
+}
+
+class Cell {
+  - x : int
+  - y : int
+  - fuelType : string
+  - elevation : int
+  - state : CellState
+  - burnAge : int
+  + ignite() : void
+  + extinguish() : void
+  + markFirebreak() : void
+  + advanceBurning() : void
+  + isBurning() : bool
+  + getStateName() : string
+}
+
+class FireSimulator {
+  - grid : Grid*
+  + spreadOneStep() : void
+  + spreadUsingBFS() : void
+}
+
+class Firefighter {
+  - x : int
+  - y : int
+  + suppress(grid:Grid*) : void
+  + createFirebreak(grid:Grid*) : void
+}
+
+class "Queue<T>" as QueueT {
+  - frontNode : Node*
+  - rearNode : Node*
+  - itemCount : int
+  + enqueue(value:T) : void
+  + dequeue() : T
+  + isEmpty() : bool
+}
+
+class "LinkedList<T>" as LinkedListT {
+  - head : Node*
+  - itemCount : int
+  + push_back(value:T) : void
+  + get(index:int) : T&
+}
+
+Grid *-- TerrainGraph : contains
+TerrainGraph *-- CellNode : contains
+CellNode *-- NeighborNode : contains
+CellNode *-- Cell : contains
+
+FireSimulator --> Grid : uses
+Firefighter --> Grid : uses
+FireSimulator ..> QueueT : uses
+
+@enduml
